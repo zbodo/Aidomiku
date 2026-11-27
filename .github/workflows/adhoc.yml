@@ -96,12 +96,11 @@ jobs:
         env:
           VPS: ${{ secrets.ADHOC_VPS }}
           SSH_PORT: ${{ secrets.ADHOC_SSH_PORT }}
-          REMOTE_APPS_DIR: ${{ secrets.ADHOC_REMOTE_APPS_DIR }}
           SSH_KEY: ${{ secrets.ADHOC_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.ADHOC_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          for v in VPS SSH_PORT REMOTE_APPS_DIR; do echo "::add-mask::${!v}"; done
+          for v in VPS SSH_PORT; do echo "::add-mask::${!v}"; done
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/adhoc_key && chmod 600 ~/.ssh/adhoc_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
